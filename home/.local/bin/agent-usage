@@ -109,6 +109,15 @@ load() {
   # Janela que já virou: o uso dela voltou a zero, mesmo sem dado novo.
   [[ -n "$five_reset" && "$now" -ge "$five_reset" ]] && five=0
   [[ -n "$week_reset" && "$now" -ge "$week_reset" ]] && week=0
+  # Logo depois da virada, a barra de status grava a janela de 5 h sem número
+  # (ainda não houve pedido na janela nova). Se o último reset conhecido já
+  # passou, a janela está zerada: mostrar 0, não "?", para quem espera a
+  # virada por número não ficar preso.
+  if [[ -z "$five" && -f "$hist" ]]; then
+    local last_reset
+    last_reset="$(awk -F'\t' '$3 != "-" && $3 != "" { r = $3 } END { print r }' "$hist")"
+    [[ -n "$last_reset" && "$now" -ge "$last_reset" ]] && five=0
+  fi
   return 0
 }
 
