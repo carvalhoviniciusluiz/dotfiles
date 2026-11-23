@@ -157,7 +157,7 @@ decide() {
   decide_window "5h" "$five" "$five_reset" 2; m5=$w_mode y5=$w_why proj5=$w_proj rate5=$w_rate
   decide_window "semana" "$week" "$week_reset" 4 "$WEEK_PAUSE_AT"; m7=$w_mode y7=$w_why
   top="${five:-0}"; [[ "${week:-0}" -gt "$top" ]] && top="$week"
-  if [[ "$m7" -gt "$m5" ]]; then mode=$m7 why=$y7 reset_at=$week_reset; else mode=$m5 why=$y5 reset_at=$five_reset; fi
+  if [[ "$m7" -gt "$m5" ]]; then mode=$m7 why=$y7 reset_at=$week_reset src=semana; else mode=$m5 why=$y5 reset_at=$five_reset src=5h; fi
 }
 
 mode_name() { case "$1" in 5) echo PAUSAR ;; 4) echo TRAVESSIA ;; 3 | 2) echo ATENÇÃO ;; *) echo OK ;; esac; }
@@ -245,7 +245,9 @@ hook() {
       ;;
     3)
       # A faixa 80–89% não para o trabalho: quem decide é a projeção no reset.
-      if [[ -n "${proj5:-}" && "$proj5" -lt "$DISPATCH_PROJ_MAX" ]]; then
+      if [[ "${src:-5h}" == semana ]]; then
+        msg="Semana em ${week}% ($(line)). A faixa da semana NÃO segura despachos: trabalhe normalmente (a regra 80% + projeção vale só para a janela de 5 h). A parada da semana é a pausa segura em ${WEEK_PAUSE_AT}%; mantenha o estado de retomada em dia."
+      elif [[ -n "${proj5:-}" && "$proj5" -lt "$DISPATCH_PROJ_MAX" ]]; then
         msg="Cota em ${top}% ($(line)). Faixa 80–89% com folga: a projeção no reset é ${proj5}% (< ${DISPATCH_PROJ_MAX}%). TRABALHE NORMALMENTE e pode despachar tarefas novas; mantenha o estado de retomada em dia. Em ${PAUSE_AT}% vem a pausa (ou a travessia, se o reset estiver perto)."
       else
         msg="Cota em ${top}% ($(line)). Faixa 80–89% sem folga (projeção no reset ${proj5:-sem ritmo medido}%): termine o que já começou e só despache tarefa nova curta; mantenha o estado de retomada em dia. Em ${PAUSE_AT}% vem a pausa (ou a travessia, se o reset estiver perto)."

@@ -97,6 +97,7 @@ O modo vem do `agent-usage status`, na janela que estiver pior:
 
 - **PAUSAR:** uso ≥ 97%; ou uso ≥ 90% sem que o caso seja de travessia.
 - **Faixa 80–89% e TRAVESSIA não param o trabalho.** Tarefa nova só não sai quando o uso está em 80% ou mais E a projeção da janela de 5 h no reset passa de 95% (`DISPATCH_PROJ_MAX`). Abaixo de 80% a projeção não conta (no começo da janela ela usa poucos minutos e exagera). Decisão do usuário de 2026-11-16, depois de um coordenador parar à toa 15 min antes do reset.
+- **A semana não tem faixa de 80%.** A regra "80% + projeção > 95%" vale só para a janela de 5 h; para a semana, a única parada é a pausa segura em `WEEK_PAUSE_AT` (97%). O aviso do `agent-usage` diz isso quando é a semana que está na faixa (2026-11-22: um coordenador segurou despachos com a semana em 80% e a 5 h em 47%).
 - **TRAVESSIA:** uso ≥ 85%, reset em até 30 min e projeção no reset
   < 97%. Sem ritmo medido, só vale com o reset em até 15 min.
 
