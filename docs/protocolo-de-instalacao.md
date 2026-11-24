@@ -87,7 +87,7 @@ Na dúvida, pergunte ao instalador.
 1. Lê a ficha e decide:
    - **global**: serve a todos os projetos. Instala com o sim do usuário e
      registra no dotfiles (`versions.env` com SHA-256, `install.sh`,
-     Inventário do `AGENTS.md`);
+     inventário em `docs/agentes/inventario.md`);
    - **do projeto**: diz onde e como instalar ou compilar (pasta ignorada
      no repositório ou `~/.local/share/dev/<projeto>/`, `PATH` pelo
      `.envrc`, receitas de instalação e remoção documentadas no `AGENTS.md`
