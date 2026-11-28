@@ -6,13 +6,13 @@ via `~/.claude/CLAUDE.md`, pelo Claude Code). As regras de cada repositório
 
 ## Protocolos desta máquina: leia antes de agir
 
-| Antes de…                                                                                                                                                                                        | Siga                                                                                                                                                          |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **instalar, atualizar ou remover** qualquer coisa fora das dependências do projeto (programa, linguagem, pacote global, MCP, skill, serviço, alias, PATH, helper de projeto fora do repositório) | `~/Development/dotfiles/docs/protocolo-de-instalacao.md`. Quem executa é o agente instalador `3a3a3d6b-f6dc-4825-b197-36cfbf0ac448`. Skill `machine-installs` |
-| **atualizar versões** (o instalador conduz)                                                                                                                                                      | `~/Development/dotfiles/docs/protocolo-de-atualizacao.md` e `updates-check`                                                                                   |
-| **retomar depois de uma parada abrupta** (limite de uso, erro da API, Mac travado) ou **pausar perto do limite**                                                                                 | `~/Development/dotfiles/docs/protocolo-de-recuperacao.md`: conferir com prova antes de agir; ponto de retomada em arquivo                                     |
-| **um agente causou um dano** (derrubou apps, sessões ou serviços; apagou ou mudou algo por engano)                                                                                               | `~/Development/dotfiles/docs/protocolo-de-incidentes.md`: conter, avaliar, registrar, prevenir, revisar com o usuário                                         |
-| **decidir onde pôr** arquivos, atalhos, insumos, relatórios e temporários                                                                                                                        | Seção "Organização" abaixo                                                                                                                                    |
+| Antes de…                                                                                                                                                                                        | Siga                                                                                                                                                                           |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **instalar, atualizar ou remover** qualquer coisa fora das dependências do projeto (programa, linguagem, pacote global, MCP, skill, serviço, alias, PATH, helper de projeto fora do repositório) | `~/Development/dotfiles/docs/protocolo-de-instalacao.md`. Quem executa é o agente instalador, o Imediato-S1 (`3a3a3d6b-f6dc-4825-b197-36cfbf0ac448`). Skill `machine-installs` |
+| **atualizar versões** (o instalador conduz)                                                                                                                                                      | `~/Development/dotfiles/docs/protocolo-de-atualizacao.md` e `updates-check`                                                                                                    |
+| **retomar depois de uma parada abrupta** (limite de uso, erro da API, Mac travado) ou **pausar perto do limite**                                                                                 | `~/Development/dotfiles/docs/protocolo-de-recuperacao.md`: conferir com prova antes de agir; ponto de retomada em arquivo                                                      |
+| **um agente causou um dano** (derrubou apps, sessões ou serviços; apagou ou mudou algo por engano)                                                                                               | `~/Development/dotfiles/docs/protocolo-de-incidentes.md`: conter, avaliar, registrar, prevenir, revisar com o usuário                                                          |
+| **decidir onde pôr** arquivos, atalhos, insumos, relatórios e temporários                                                                                                                        | Seção "Organização" abaixo                                                                                                                                                     |
 
 ## Idioma
 
@@ -33,7 +33,7 @@ via `~/.claude/CLAUDE.md`, pelo Claude Code). As regras de cada repositório
 ## Regras de instalação
 
 - **Toda instalação passa pelo agente instalador.** Por decisão do usuário,
-  a sessão **`3a3a3d6b-f6dc-4825-b197-36cfbf0ac448`** é a responsável pelas instalações nesta
+  a sessão **Imediato-S1** (`3a3a3d6b-f6dc-4825-b197-36cfbf0ac448`) é a responsável pelas instalações nesta
   máquina. Antes de instalar, compilar para instalar, baixar e deixar na
   máquina, ou registrar qualquer ferramenta, helper, programa, app, MCP,
   skill, serviço ou atalho fora da pasta de trabalho do projeto, mande a

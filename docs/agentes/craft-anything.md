@@ -73,6 +73,6 @@ Os comparadores dão uma nota de semelhança e ignoram o que se mexe sozinho
   em 1 por causa dos 8 GB.
 - Não reinstale a skill dele (`setup` sem `--no-skill`): ela disputaria os
   mesmos pedidos com a skill do REA.
-- Versão nova: passa pelo agente instalador (`3a3a3d6b-f6dc-4825-b197-36cfbf0ac448`), que
+- Versão nova: passa pelo agente instalador, o Imediato-S1 (`3a3a3d6b-f6dc-4825-b197-36cfbf0ac448`), que
   confere o changelog, o SHA-256 e a assinatura e atualiza
   `versions.env`.

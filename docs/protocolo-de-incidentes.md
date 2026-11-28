@@ -52,7 +52,7 @@ O agente que percebe o dano:
 ## 3. Registrar
 
 Quem registra é o agente principal do projeto em que o incidente aconteceu
-(coordenador ou TL). Se não houver projeto, registra o braço direito
+(coordenador ou TL). Se não houver projeto, registra o Imediato-S1
 (sessão `3a3a3d6b-f6dc-4825-b197-36cfbf0ac448`).
 
 1. **Relatório** em `tasks/INC-<data>-<tema>/report.md` (ou no lugar de
