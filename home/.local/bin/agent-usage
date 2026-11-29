@@ -31,13 +31,17 @@ readonly WARN_AT=70 PAUSE_AT=90 NEAR_AT=85 HARD_AT=97
 # Abaixo de 90%, despachar tarefa nova é permitido se a projeção da janela de
 # 5 h no reset ficar abaixo deste valor (decisão do usuário de 2026-11-16).
 readonly DISPATCH_PROJ_MAX=95
-# Decisão do usuário pode subir a pausa da SEMANA (ex.: "vamos até 100%"):
-# arquivo ~/.local/share/agent-usage/config com WEEK_PAUSE_AT=<n> (máx. 97).
+# Decisão do usuário pode subir a pausa da SEMANA e da JANELA DE 5 H (ex.: "vamos
+# até 100%"): arquivo ~/.local/share/agent-usage/config com WEEK_PAUSE_AT=<n> e/ou
+# FIVE_PAUSE_AT=<n> (máx. 97 cada). Sem a linha, vale o padrão de 90%.
 WEEK_PAUSE_AT=$PAUSE_AT
+FIVE_PAUSE_AT=$PAUSE_AT
 cfg="${AGENT_USAGE_DATA:-$HOME/.local/share/agent-usage}/config"
 if [[ -f "$cfg" ]]; then
   v="$(sed -n 's/^WEEK_PAUSE_AT=\([0-9]*\)$/\1/p' "$cfg" | tail -1)"
   [[ -n "$v" ]] && WEEK_PAUSE_AT=$((v > HARD_AT ? HARD_AT : v))
+  v="$(sed -n 's/^FIVE_PAUSE_AT=\([0-9]*\)$/\1/p' "$cfg" | tail -1)"
+  [[ -n "$v" ]] && FIVE_PAUSE_AT=$((v > HARD_AT ? HARD_AT : v))
 fi
 readonly SOON_MIN=30 SOON_NO_RATE_MIN=15 RATE_WINDOW_MIN=30 STALE_AFTER=900
 now="${AGENT_USAGE_NOW:-$(date +%s)}"
@@ -154,7 +158,7 @@ decide_window() { # nome pct reset col [pausa]
 # Modo geral = o mais severo das duas janelas. Define: mode why top reset_at proj5 rate5
 decide() {
   local m5 y5 m7 y7
-  decide_window "5h" "$five" "$five_reset" 2; m5=$w_mode y5=$w_why proj5=$w_proj rate5=$w_rate
+  decide_window "5h" "$five" "$five_reset" 2 "$FIVE_PAUSE_AT"; m5=$w_mode y5=$w_why proj5=$w_proj rate5=$w_rate
   decide_window "semana" "$week" "$week_reset" 4 "$WEEK_PAUSE_AT"; m7=$w_mode y7=$w_why
   top="${five:-0}"; [[ "${week:-0}" -gt "$top" ]] && top="$week"
   if [[ "$m7" -gt "$m5" ]]; then mode=$m7 why=$y7 reset_at=$week_reset src=semana; else mode=$m5 why=$y5 reset_at=$five_reset src=5h; fi
@@ -248,9 +252,9 @@ hook() {
       if [[ "${src:-5h}" == semana ]]; then
         msg="Semana em ${week}% ($(line)). A faixa da semana NÃO segura despachos: trabalhe normalmente (a regra 80% + projeção vale só para a janela de 5 h). A parada da semana é a pausa segura em ${WEEK_PAUSE_AT}%; mantenha o estado de retomada em dia."
       elif [[ -n "${proj5:-}" && "$proj5" -lt "$DISPATCH_PROJ_MAX" ]]; then
-        msg="Cota em ${top}% ($(line)). Faixa 80–89% com folga: a projeção no reset é ${proj5}% (< ${DISPATCH_PROJ_MAX}%). TRABALHE NORMALMENTE e pode despachar tarefas novas; mantenha o estado de retomada em dia. Em ${PAUSE_AT}% vem a pausa (ou a travessia, se o reset estiver perto)."
+        msg="Cota em ${top}% ($(line)). Faixa 80–89% com folga: a projeção no reset é ${proj5}% (< ${DISPATCH_PROJ_MAX}%). TRABALHE NORMALMENTE e pode despachar tarefas novas; mantenha o estado de retomada em dia. Em ${FIVE_PAUSE_AT}% vem a pausa (ou a travessia, se o reset estiver perto)."
       else
-        msg="Cota em ${top}% ($(line)). Faixa 80–89% sem folga (projeção no reset ${proj5:-sem ritmo medido}%): termine o que já começou e só despache tarefa nova curta; mantenha o estado de retomada em dia. Em ${PAUSE_AT}% vem a pausa (ou a travessia, se o reset estiver perto)."
+        msg="Cota em ${top}% ($(line)). Faixa 80–89% sem folga (projeção no reset ${proj5:-sem ritmo medido}%): termine o que já começou e só despache tarefa nova curta; mantenha o estado de retomada em dia. Em ${FIVE_PAUSE_AT}% vem a pausa (ou a travessia, se o reset estiver perto)."
       fi ;;
     2) msg="Cota em ${top}% ($(line)). Prefira passos curtos e grave o estado de retomada a cada passo." ;;
     *) msg="Cota em ${top}% ($(line))." ;;
