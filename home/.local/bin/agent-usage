@@ -14,7 +14,9 @@
 # Registros de reset: ~/.local/share/agent-usage/resets.jsonl (automático na
 # virada + relatório do agente). Protocolo §2.6.
 # Modos (protocolo-de-recuperacao.md §2):
-#   PAUSAR     uso >= 97%; ou uso >= 90% e o reset não está perto
+#   PAUSAR     uso >= 97%; ou uso >= *_PAUSE_AT e o reset não está perto
+#   (com a config em 97: de 90% a 96% só os SUBAGENTES pausam; a sessão
+#   principal segue até 97% — decisão do usuário, 2026-12-03)
 #   TRAVESSIA  uso >= 85%, reset em até 30 min e projeção no reset < 97%
 #              (sem ritmo medido: reset em até 15 min) — ninguém pausa,
 #              nenhum agente novo, estado gravado a cada passo
@@ -248,8 +250,13 @@ hook() {
       notify_once "cross-${reset_at:-x}" "Cota do Claude: travessia" "$why; agentes seguem até o reset às $(hhmm "$reset_at")"
       ;;
     3)
-      # A faixa 80–89% não para o trabalho: quem decide é a projeção no reset.
-      if [[ "${src:-5h}" == semana ]]; then
+      # Decisão do usuário 2026-12-03: de 90% até a pausa segura (97%), só os
+      # SUBAGENTES pausam; a sessão principal segue (protocolo §2).
+      if [[ "${top:-0}" -ge "$PAUSE_AT" && -n "${aid:-}" ]]; then
+        msg="COTA ${top}% ($(line)): SUBAGENTE, PAUSE. Termine só o passo atual, grave o estado de retomada (state.md da tarefa), responda 'PAUSADO: <ponto exato>' e pare. A sessão principal segue até a pausa segura em ${HARD_AT}% (protocolo-de-recuperacao.md §2)."
+      elif [[ "${top:-0}" -ge "$PAUSE_AT" ]]; then
+        msg="COTA ${top}% ($(line)): faixa 90–96%. Agente principal: NÃO despache subagente novo e mande pausar os subagentes vivos (esperar os 'PAUSADO'); você segue trabalhando sozinho até a pausa segura em ${HARD_AT}%. Retome os subagentes depois do reset."
+      elif [[ "${src:-5h}" == semana ]]; then
         msg="Semana em ${week}% ($(line)). A faixa da semana NÃO segura despachos: trabalhe normalmente (a regra 80% + projeção vale só para a janela de 5 h). A parada da semana é a pausa segura em ${WEEK_PAUSE_AT}%; mantenha o estado de retomada em dia."
       elif [[ -n "${proj5:-}" && "$proj5" -lt "$DISPATCH_PROJ_MAX" ]]; then
         msg="Cota em ${top}% ($(line)). Faixa 80–89% com folga: a projeção no reset é ${proj5}% (< ${DISPATCH_PROJ_MAX}%). TRABALHE NORMALMENTE e pode despachar tarefas novas; mantenha o estado de retomada em dia. Em ${FIVE_PAUSE_AT}% vem a pausa (ou a travessia, se o reset estiver perto)."
